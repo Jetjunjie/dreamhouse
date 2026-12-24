@@ -126,7 +126,7 @@ h1,h2,h3,#roomTitle{font-family:var(--serif);font-weight:600}h1{font-size:clamp(
 }
 @media(max-width:364px){#quick svg{display:none}#topics button{padding:0 4px;letter-spacing:-.03em;font-size:10px}#console .choice button{padding:0 7px}}
 @media(max-height:560px) and (orientation:landscape){#quick{padding:3px}#quick button{padding:0 7px;height:27px;font-size:11px}#quick svg{width:14px;height:14px}#topics button{font-size:11px;padding:0 7px}}
-#quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(590px,calc(100vw - 520px));min-width:452px;border-radius:22px;padding:5px;gap:2px;background:rgba(25,40,36,.88);box-shadow:0 7px 26px #160e091f}
+#quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(678px,calc(100vw - 490px));min-width:543px;border-radius:22px;padding:5px;gap:2px;background:rgba(25,40,36,.88);box-shadow:0 7px 26px #160e091f}
 #quick button{height:46px;border-radius:17px;gap:8px;font-size:12px;padding:0 5px;line-height:1.35}
 #quick button span{display:flex;flex-direction:column;text-align:left}
 #quick button b{font:600 12px/1.25 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:.025em;color:#ffdda7}
@@ -151,7 +151,7 @@ h1,h2,h3,#roomTitle{font-family:var(--serif);font-weight:600}h1{font-size:clamp(
 .pinning #content>.facts{margin-top:20px}
 .pinning #content>[id^=row-]>small{display:none}
 @media(max-width:1040px){
-  #quick{min-width:0;width:min(460px,100%)}
+  #quick{min-width:0;width:min(516px,100%)}
   #quick button{font-size:11px;gap:5px}
   #quick button svg{width:17px;height:17px}
   #topics button span{display:none}
@@ -184,6 +184,67 @@ h1,h2,h3,#roomTitle{font-family:var(--serif);font-weight:600}h1{font-size:clamp(
   #quick button b{font-size:10px}
   .caption{bottom:15px}
   .real.touch #joy{bottom:24px}
+}
+.express [data-studio=tea]{grid-column:1/-1}
+#console .climate .zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#console .climate .choice button{padding:0 5px;min-height:40px;gap:5px}
+#console .climate .zones button{font-size:12px;min-width:0}
+.climate .zones b{font-size:11px;opacity:.86;font-weight:500}
+.climate .cold{--tone:#80deff}.climate .vent{--tone:#86e6bf}
+.climate .hot{--tone:#ffb479}.climate .off{--tone:#a0aaa3}
+.zoneDot{width:6px;height:6px;border-radius:50%;background:var(--tone);flex:none}
+.zoneDot:not(.off){box-shadow:0 0 7px var(--tone)}
+#console .climate .house{margin-top:16px}
+#console .setpoint{display:flex;align-items:center;justify-content:space-around;gap:6px;margin:17px 0 14px;padding:16px 7px;border-radius:18px;color:var(--tone);background:linear-gradient(110deg,color-mix(in srgb,var(--tone) 18%,transparent),#ffffff05)}
+.setpoint button{border:1px solid #fff5;width:42px;height:42px;color:#fff;border-radius:100%;font-size:0;gap:0}
+.setpoint button:disabled{opacity:.3}.setpoint button:not(:disabled):hover{background:#fff2}
+.setpoint strong{display:block;font:500 45px/1.15 'Helvetica Neue',sans-serif;font-variant-numeric:tabular-nums}
+.setpoint span{font-size:12px;letter-spacing:.06em;color:#f4f3ed}
+.setpoint div{text-align:center}.setpoint sup{font-size:21px;vertical-align:top;line-height:1.8}
+#console .airTip{font-size:12px;margin:12px 2px 0;color:#c6d0c7}
+#console .climate .primary button{margin-top:3px}
+@media(max-width:1280px){
+  #topics button span{display:none}#topics em{display:inline;font:500 12px "PingFang SC",sans-serif}
+}
+@media(max-width:970px){
+  #topics button{padding-inline:6px}#topics button svg{display:none}
+  #console .climate .choice button{gap:3px;min-height:36px}
+  #console .setpoint{padding:7px;margin:10px 0}
+  .setpoint strong{font-size:33px}.setpoint sup{font-size:16px}
+}
+@media(max-width:850px){
+  #quick button{flex-direction:column;gap:3px;height:56px;padding:0}
+  #quick button span{text-align:center;line-height:1.2}
+  #quick button b{font-size:11px}
+}
+@media(max-width:590px){
+  #topics em{font-size:11px}#topics button{padding-inline:1px}
+  #quick button span{font-size:10px}
+  #console .climate .house{margin-top:8px}
+  #console .climate .choice{margin:7px 0}
+  #console .climate h2{font-size:21px}
+}
+@media(max-width:366px){
+  #quick button b,#quick button span{font-size:9px}
+  #quick button svg{width:15px;height:15px}
+  #topics button em{font-size:10px}
+}
+@media(max-height:560px) and (orientation:landscape){
+  #quick button{height:36px;flex-direction:row}#quick button svg{display:none}
+  #quick{min-width:0;width:min(420px,64vw)}
+  #studioNav{max-width:calc(100vw - 18px)}
+}
+@media(max-width:840px) and (orientation:portrait){
+  #studio:has(.climate){--tray:min(49dvh,435px)}
+  #console:has(.climate){padding:12px 16px}
+  #console .climate>small{display:none}
+  #console .climate h2{margin-top:0;font-size:19px}
+  #console .climate .choice button{min-height:35px}
+  #console .climate .zones{gap:5px}
+  #console .climate .setpoint{margin:8px 0;padding:4px 6px}
+  #console .climate .setpoint button{width:36px;height:36px}
+  #console .climate .primary button{margin-top:0;height:37px}
+  #console .climate .airTip{margin:8px 0 0;font-size:11px}
 }
 
 .brand h1{font-family:Georgia,serif;letter-spacing:.01em}
