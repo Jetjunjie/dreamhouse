@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="从海景客厅走进家庭影院，体验 TP-Link 安防、DJI 扫地机器人、Media 冰箱、TCL 电视 × Xbox 与安克投影的三维互动。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dreamhouse 海景房">
+  <meta property="og:description" content="从海景客厅走进家庭影院，体验 TP-Link 安防、DJI 扫地机器人、Media 冰箱、TCL 电视 × Xbox 与安克投影的三维互动。">
+  <meta property="og:url" content="https://jetjunjie.github.io/dreamhouse/">
+  <meta property="og:image" content="https://jetjunjie.github.io/dreamhouse/assets/sunset-0.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1c201f">
+  <meta name="referrer" content="no-referrer">
+  <title>Dreamhouse 海景房 · 3D 智能家居体验</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="image" href="assets/sunset-0.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage" aria-label="三维住宅漫游">
+    <canvas id="view" tabindex="0" aria-label="实时步行视图"></canvas>
+    <div id="still"><div id="frame"><img id="print" src="assets/sunset-0.jpg" alt="Dreamhouse 海景客厅概念效果图" draggable="false">
+      <div id="traffic" aria-hidden="true">
+        <svg class="plane" viewBox="0 0 100 38"><path fill="#404b58" d="m2 7 10 1 12 13 25-1-17-18 10 1 24 16 20-1q8 0 13 7-6 5-21 5H21L7 25Z"/><path fill="#eee9de" d="M11 21h74q11 0 14 4H22Z"/><path fill="#a34429" d="M2 7h10l12 14H9Z"/></svg>
+        <svg class="ship" viewBox="0 0 160 42"><path fill="#fff" opacity=".68" d="m0 39 107-6 43 6Z"/><path fill="#28374b" d="m67 25 93-2-11 13H75Z"/><path fill="#e0dfd6" d="M78 11h18v15H78Z"/><path fill="#a4512a" d="M98 18h19v7H98zm22-4h15v10h-15zm17 4h11v6h-11z"/><path stroke="#384354" stroke-width="2" d="M74 12h24M88 0v11"/></svg>
+      </div>
+    </div></div>
+  </main>
+  <div id="vignette"></div><div id="pins"></div>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 54" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 38V24a21 21 0 0 1 42 0v14M8 36V24a16 16 0 0 1 32 0v12M13 34V24a11 11 0 0 1 22 0v10M24 15v15m-5-6v7m10-7v7M3 39q10-9 21-2t21-1M5 44q9-8 19-2t19-1M10 48q5-5 14 0t14-1"/></svg>
+      <div><h1>Dreamhouse</h1><small>海景房　/　SMART HOME</small></div>
+    </div>
+    <nav id="moods" class="glass" aria-label="时段">
+      <button data-mood="day" data-icon="sun">日间</button><button data-mood="sunset" data-icon="sunset" aria-pressed="true">落日</button><button data-mood="night" data-icon="moon">夜景</button>
+    </nav>
+    <nav class="utilities" aria-label="工具">
+      <button id="design" class="glass" data-icon="book" aria-label="设计手记"><span>设计手记</span></button>
+      <button id="sound" class="glass circle" title="环境音" aria-label="开启环境音" data-icon="mute"></button>
+      <button id="full" class="glass circle" title="切换全屏" aria-label="切换全屏" data-icon="full"></button>
+      <button id="help" class="glass circle" title="项目说明与漫游指南" aria-label="项目说明与漫游指南" data-icon="help"></button>
+    </nav>
+  </header>
+  <section class="caption">
+    <div class="label"><b id="sequence">01</b><i></i><span id="english">LIVING ROOM</span></div>
+    <button id="roomTitle" aria-label="切换房间"><span id="chinese">海景客厅</span><span data-icon="chevron"></span></button>
+    <div class="arrows"><button id="prev" aria-label="上一空间" data-icon="left"></button><span id="count">01　/　11</span><button id="next" aria-label="下一空间" data-icon="right"></button></div>
+  </section>
+  <div class="hub">
+    <div id="tourbar" class="glass" hidden><span id="chapter"></span><progress id="progress" max="1"></progress><button id="pace">1.0×</button><button data-icon="close" id="endTour" aria-label="结束导览"></button></div>
+    <nav id="quick" class="glass" aria-label="智能家电快速操作区"></nav>
+    <div id="hint"><span data-icon="drag"></span>拖动环顾 <i></i> 点击地面行走</div>
+    <nav class="dock glass" aria-label="空间控制">
+      <button id="plan" data-icon="plan">户型总览</button>
+      <button id="walk" data-icon="walk">自由行走</button>
+      <button id="tour"><span class="play" data-icon="play"></span><span id="tourText">自动导览</span></button>
+      <button id="smart" data-icon="home">智能家居</button>
+      <button id="album" data-icon="gallery">精修图集</button>
+    </nav>
+  </div>
+  <button id="minimap" aria-label="展开户型地图"></button>
+  <div id="joy" hidden><i></i></div>
+  <section id="studio" aria-label="场景体验" hidden>
+    <nav id="studioNav"><button id="leave" class="glass" data-icon="left">返回</button><div class="glass" id="topics"></div></nav>
+    <div id="sceneBox">
+      <div id="cameraBadge" hidden><i></i><span id="feedName"></span><time id="stamp"></time></div>
+      <div id="privacy" hidden>隐私遮挡已开启</div>
+      <video controls muted playsinline loop id="replay" hidden aria-label="室内示范视频"></video>
+      <button id="direct" class="glass"></button>
+    </div>
+    <aside id="console" class="glass" aria-live="polite"></aside>
+  </section>
+  <div id="toast" role="status" hidden></div>
+  <div id="backdrop" hidden></div>
+  <aside id="sheet" class="glass" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheethead"><div><small id="kicker"></small><h2 id="sheetTitle"></h2></div><button aria-label="关闭面板" id="close" data-icon="close"></button></div>
+    <div id="content"></div>
+  </aside>
+  <dialog id="loupe" aria-labelledby="detailTitle">
+    <div class="loupeHead"><small id="detailIndex"></small><strong id="detailTitle"></strong><button id="closeDetail" aria-label="关闭大图" data-icon="close" autofocus></button></div>
+    <div id="detailScroll"><img id="detailImage" alt=""></div>
+    <div class="loupeTools"><button id="previousDetail" aria-label="上一张" data-icon="left"></button><button id="magnify" aria-pressed="false">放大细看</button><button id="nextDetail" aria-label="下一张" data-icon="right"></button></div>
+  </dialog>
+  <div id="loading" hidden>正在准备三维空间…</div>
+  <script src="home.js" defer></script>
+  <footer class="credits"><a href="#about" id="intro">关于 Dreamhouse</a><span>·</span><a href="https://nickhou1983.github.io/ningziyuan-smart-home/" target="_blank" rel="noopener noreferrer">灵感来自 qifeng 老师的《凝紫苑》</a></footer>
+</body>
+</html>
